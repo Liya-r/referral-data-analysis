@@ -1,0 +1,216 @@
+STARTING REFERRAL DATA ANALYSIS
+============================================================
+
+Loading data files...
+All files loaded successfully!
+   - user_referrals: 46 rows
+   - user_logs: 29 rows
+   - user_referral_logs: 96 rows
+   - paid_transactions: 14 rows
+   - referral_rewards: 3 rows
+   - user_referral_statuses: 3 rows
+   - lead_logs: 8 rows
+
+Cleaning data...
+Date columns converted successfully!
+
+Checking for missing values...
+   user_referrals has missing values in: ['referee_id', 'referee_name', 'referral_reward_id', 'referrer_id', 'transaction_id']
+   user_referral_logs has missing values in: ['source_transaction_id']
+Missing values handled!
+
+Merging tables...
+Tables merged! Result has 482 rows
+   After removing empty rows: 482 rows
+
+Applying string formatting...
+String formatting applied!
+
+Determining referral source categories...
+Source categories determined!
+
+Applying business logic to determine valid/invalid rewards...
+Business logic applied successfully!
+   Valid referrals: 178
+   Invalid referrals: 404
+
+Creating final report...
+   Report has 46 rows
+
+Saving outputs...
+   final_report.csv saved!
+
+Generating Data Profiling Report...
+
+==================================================
+TABLE: user_referrals
+==================================================
+Total Rows: 46
+Total Columns: 11
+
+--- NULL COUNT PER COLUMN ---
+   referral_at: 0 nulls (0.0%)
+   referral_id: 0 nulls (0.0%)
+   referee_id: 0 nulls (0.0%)
+   referee_name: 0 nulls (0.0%)
+   referee_phone: 0 nulls (0.0%)
+   referral_reward_id: 0 nulls (0.0%)
+   referral_source: 0 nulls (0.0%)
+   referrer_id: 13 nulls (28.3%)
+   transaction_id: 0 nulls (0.0%)
+   updated_at: 0 nulls (0.0%)
+   user_referral_status_id: 0 nulls (0.0%)
+
+--- DISTINCT VALUE COUNT PER COLUMN ---
+   referral_at: 44 unique values
+   referral_id: 46 unique values
+   referee_id: 38 unique values
+   referee_name: 36 unique values
+   referee_phone: 33 unique values
+   referral_reward_id: 4 unique values
+   referral_source: 3 unique values
+   referrer_id: 13 unique values
+   transaction_id: 28 unique values
+   updated_at: 40 unique values
+   user_referral_status_id: 3 unique values
+
+==================================================
+TABLE: user_logs
+==================================================
+Total Rows: 29
+Total Columns: 8
+
+--- NULL COUNT PER COLUMN ---
+   id: 0 nulls (0.0%)
+   user_id: 0 nulls (0.0%)
+   name: 0 nulls (0.0%)
+   phone_number: 0 nulls (0.0%)
+   homeclub: 0 nulls (0.0%)
+   timezone_homeclub: 0 nulls (0.0%)
+   membership_expired_date: 0 nulls (0.0%)
+   is_deleted: 0 nulls (0.0%)
+
+--- DISTINCT VALUE COUNT PER COLUMN ---
+   id: 29 unique values
+   user_id: 9 unique values
+   name: 7 unique values
+   phone_number: 9 unique values
+   homeclub: 6 unique values
+   timezone_homeclub: 2 unique values
+   membership_expired_date: 9 unique values
+   is_deleted: 2 unique values
+
+==================================================
+TABLE: user_referral_logs
+==================================================
+Total Rows: 96
+Total Columns: 5
+
+--- NULL COUNT PER COLUMN ---
+   id: 0 nulls (0.0%)
+   user_referral_id: 0 nulls (0.0%)
+   source_transaction_id: 79 nulls (82.3%)
+   created_at: 0 nulls (0.0%)
+   is_reward_granted: 0 nulls (0.0%)
+
+--- DISTINCT VALUE COUNT PER COLUMN ---
+   id: 96 unique values
+   user_referral_id: 78 unique values
+   source_transaction_id: 17 unique values
+   created_at: 96 unique values
+   is_reward_granted: 2 unique values
+
+==================================================
+TABLE: paid_transactions
+==================================================
+Total Rows: 14
+Total Columns: 6
+
+--- NULL COUNT PER COLUMN ---
+   transaction_id: 0 nulls (0.0%)
+   transaction_status: 0 nulls (0.0%)
+   transaction_at: 0 nulls (0.0%)
+   transaction_location: 0 nulls (0.0%)
+   timezone_transaction: 0 nulls (0.0%)
+   transaction_type: 0 nulls (0.0%)
+
+--- DISTINCT VALUE COUNT PER COLUMN ---
+   transaction_id: 14 unique values
+   transaction_status: 1 unique values
+   transaction_at: 14 unique values
+   transaction_location: 6 unique values
+   timezone_transaction: 2 unique values
+   transaction_type: 2 unique values
+
+==================================================
+TABLE: referral_rewards
+==================================================
+Total Rows: 3
+Total Columns: 4
+
+--- NULL COUNT PER COLUMN ---
+   id: 0 nulls (0.0%)
+   reward_value: 0 nulls (0.0%)
+   created_at: 0 nulls (0.0%)
+   reward_type: 0 nulls (0.0%)
+
+--- DISTINCT VALUE COUNT PER COLUMN ---
+   id: 3 unique values
+   reward_value: 1 unique values
+   created_at: 3 unique values
+   reward_type: 1 unique values
+
+==================================================
+TABLE: user_referral_statuses
+==================================================
+Total Rows: 3
+Total Columns: 3
+
+--- NULL COUNT PER COLUMN ---
+   id: 0 nulls (0.0%)
+   description: 0 nulls (0.0%)
+   created_at: 0 nulls (0.0%)
+
+--- DISTINCT VALUE COUNT PER COLUMN ---
+   id: 3 unique values
+   description: 3 unique values
+   created_at: 2 unique values
+
+==================================================
+TABLE: lead_logs
+==================================================
+Total Rows: 8
+Total Columns: 7
+
+--- NULL COUNT PER COLUMN ---
+   id: 0 nulls (0.0%)
+   lead_id: 0 nulls (0.0%)
+   source_category: 0 nulls (0.0%)
+   created_at: 0 nulls (0.0%)
+   preferred_location: 0 nulls (0.0%)
+   timezone_location: 0 nulls (0.0%)
+   current_status: 0 nulls (0.0%)
+
+--- DISTINCT VALUE COUNT PER COLUMN ---
+   id: 8 unique values
+   lead_id: 5 unique values
+   source_category: 2 unique values
+   created_at: 5 unique values
+   preferred_location: 3 unique values
+   timezone_location: 1 unique values
+   current_status: 5 unique values
+
+============================================================
+ANALYSIS COMPLETE!
+============================================================
+
+Output files created:
+   - final_report.csv (Main report)
+
+Summary:
+   Total referrals processed: 46
+   Valid referrals: 178
+   Invalid referrals: 404
+   Final report rows: 46
+
+Done!
